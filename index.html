@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TZ PREMIUM DASHBOARD</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            background-color: #0c0c0c; /* Deep black background */
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 360px; /* ড্যাশবোর্ড আরও চওড়া লাগবে না, তাই ছোট করা হয়েছে */
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 15px; /* বাটনগুলোর মাঝের দূরত্ব কমানো হয়েছে */
+        }
+
+        /* প্রিমিয়াম টাইটেল ডিজাইন */
+        h1 {
+            color: #00e5ff; /* Cyan color */
+            font-size: 22px; /* টাইটেল একটু ছোট করা হয়েছে */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.7); /* Neon glow effect */
+            margin: 0 0 15px 0;
+        }
+
+        /* বাটনগুলোর মেইন স্টাইল (Sleek & Thin) */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px; /* বাটনগুলো চওড়ায় কমানো হয়েছে (Sleek Look) */
+            border: none;
+            border-radius: 12px; /* একটু গোল বাটন */
+            font-size: 15px; /* ফন্ট সাইজ সামঞ্জস্যপূর্ণ করা হয়েছে */
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-sizing: border-box; /* Padding handling fix */
+            color: white; /* Default text color */
+        }
+
+        /* 1. Register Button (Cyan Blue) */
+        .primary {
+            background: linear-gradient(135deg, #007bff, #00d2ff); /* Gradient Blue */
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+        }
+
+        /* 2. Submit ID Button (Vibrant Green) */
+        .success {
+            background: linear-gradient(135deg, #28a745, #a3e635); /* Gradient Green */
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        /* 3. Contact Button (Premium Red) */
+        .danger {
+            background: linear-gradient(135deg, #f44336, #ff7961); /* Gradient Red */
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+        }
+
+        /* বাটন ক্লিক করলে অ্যানিমেশন */
+        .btn:active {
+            transform: scale(0.96);
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>𝐀𝐋𝐏𝐇𝐀 [𝐓𝐙] 𝐕𝐈𝐏</h1>
+        
+        <a href="https://broker-qx.pro/sign-up/?lid=1589419" class="btn primary">🔗 REGISTER ACCOUNT</a>
+
+        <button class="btn success" onclick="sendData('submit')">📩 SUBMIT TRADING ID</button>
+
+        <a href="https://t.me/TZteam_Owner" class="btn danger">👨‍💻 CONTACT OWNER</a>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // পুরো স্ক্রিন জুড়ে ওপেন হবে
+
+        // বাটন ক্লিক করলে বটের কাছে ডাটা পাঠাবে এবং ড্যাশবোর্ড বন্ধ করবে
+        function sendData(action) {
+            tg.sendData(action); 
+            tg.close(); 
+        }
+    </script>
+</body>
+</html>
